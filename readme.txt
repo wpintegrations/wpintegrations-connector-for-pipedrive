@@ -137,6 +137,15 @@ In `resources/js/` inside the plugin, and publicly at [github.com/wpintegrations
 
 The **Logs** tab shows every delivery with every request and response.
 
+== Screenshots ==
+
+1. Start a new integration and pick the form plugin: Contact Form 7, Elementor Pro, WPForms, Fluent Forms, Gravity Forms, Forminator, Ninja Forms or Formidable Forms.
+2. Choose the form whose submissions go to Pipedrive.
+3. Map the form's fields to the person, organization, lead title and note, and choose whether to create a lead and update people who already exist.
+4. Every integration in one list, switched on or off with a click.
+5. The delivery log shows what reached Pipedrive.
+6. Settings: your Pipedrive API token, stored encrypted, and how long logs are kept.
+
 == Changelog ==
 
 = 1.0.0 =
