@@ -131,7 +131,7 @@ final class PipedriveAction extends Action {
 			array(
 				'key'     => 'create_lead',
 				'label'   => __( 'Create a lead', 'wpintegrations-connector-for-pipedrive' ),
-				'help'    => __( 'Adds a lead to the Leads Inbox for every submission, linked to the person and organization. Off: only the person (and organization) is saved.', 'wpintegrations-connector-for-pipedrive' ),
+				'help'    => __( 'On: each submission sent to Pipedrive also adds a lead to the Leads Inbox, linked to the person and organization. Off: no lead is created.', 'wpintegrations-connector-for-pipedrive' ),
 				'type'    => 'boolean',
 				'default' => '1',
 				'below'   => true,
@@ -139,7 +139,7 @@ final class PipedriveAction extends Action {
 			array(
 				'key'     => 'update_existing',
 				'label'   => __( 'Update people who already exist in Pipedrive', 'wpintegrations-connector-for-pipedrive' ),
-				'help'    => __( 'On: a known person gets the submitted name, plus the phone and organization when they have none yet. Off: a known person is left exactly as they are; a lead and note are still added.', 'wpintegrations-connector-for-pipedrive' ),
+				'help'    => __( 'On: a known person\'s name is replaced by the submitted one; a phone and organization are added only when they have none yet. Off: a known person is left as they are. Leads and notes are added either way, when this integration creates them.', 'wpintegrations-connector-for-pipedrive' ),
 				'type'    => 'boolean',
 				'default' => '1',
 				'below'   => true,
@@ -278,9 +278,14 @@ final class PipedriveAction extends Action {
 		} else {
 			$person_id = $found['id'];
 			if ( ! empty( $settings['update_existing'] ) ) {
-				// Never replace what the person already has: the phone and
-				// organization are only filled in when missing.
-				$body = array( 'name' => $name );
+				// The name is replaced only by a submitted one, never by the
+				// email fallback. The phone and organization are only filled
+				// in when missing.
+				$body      = array();
+				$submitted = $this->submitted_name( $values );
+				if ( '' !== $submitted ) {
+					$body['name'] = $submitted;
+				}
 				if ( '' !== $phone && ! $found['has_phone'] ) {
 					$body['phones'] = array(
 						array(
@@ -293,11 +298,15 @@ final class PipedriveAction extends Action {
 				if ( $org_id && ! $found['org_id'] ) {
 					$body['org_id'] = $org_id;
 				}
-				$response = $this->call( 'patch', '/api/v2/persons/' . $person_id, $body, $key, $calls );
-				if ( ! $response->ok ) {
-					return $this->failure( $response, $this->excerpt( $calls ), $this->logged( $calls ) );
+				if ( $body ) {
+					$response = $this->call( 'patch', '/api/v2/persons/' . $person_id, $body, $key, $calls );
+					if ( ! $response->ok ) {
+						return $this->failure( $response, $this->excerpt( $calls ), $this->logged( $calls ) );
+					}
+					$notes[] = __( 'Person updated in Pipedrive.', 'wpintegrations-connector-for-pipedrive' );
+				} else {
+					$notes[] = __( 'Person already in Pipedrive — nothing to update.', 'wpintegrations-connector-for-pipedrive' );
 				}
-				$notes[] = __( 'Person updated in Pipedrive.', 'wpintegrations-connector-for-pipedrive' );
 			} else {
 				$notes[] = __( 'Person already in Pipedrive — left unchanged.', 'wpintegrations-connector-for-pipedrive' );
 			}
@@ -354,16 +363,27 @@ final class PipedriveAction extends Action {
 	}
 
 	/**
-	 * The person's name: the full name, else first and last name, else the
-	 * part of the email before the @, since Pipedrive requires a name.
+	 * The name the visitor submitted: the full name, else first and last
+	 * name. Empty when the form sent none.
 	 *
 	 * @param array<string, string> $values Mapped values.
 	 */
-	private function person_name( array $values, string $email ): string {
+	private function submitted_name( array $values ): string {
 		$name = (string) ( $values['name'] ?? '' );
 		if ( '' === $name ) {
 			$name = trim( ( $values['first_name'] ?? '' ) . ' ' . ( $values['last_name'] ?? '' ) );
 		}
+		return mb_substr( $name, 0, self::NAME_MAX );
+	}
+
+	/**
+	 * The name for a new person: the submitted name, else the part of the
+	 * email before the @, since Pipedrive requires a name.
+	 *
+	 * @param array<string, string> $values Mapped values.
+	 */
+	private function person_name( array $values, string $email ): string {
+		$name = $this->submitted_name( $values );
 		if ( '' === $name ) {
 			$name = (string) strstr( $email, '@', true );
 		}

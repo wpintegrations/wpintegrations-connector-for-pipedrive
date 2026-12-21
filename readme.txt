@@ -12,7 +12,7 @@ Send Contact Form 7, Elementor Pro, WPForms, Fluent Forms, Gravity Forms, Formin
 
 == Description ==
 
-**WPIntegrations Form Connector for Pipedrive** turns every form submission into a Pipedrive person — from whichever form plugin your site uses — linked to their organization, with a lead in your Leads Inbox and the message as a note.
+**WPIntegrations Form Connector for Pipedrive** sends form submissions, from whichever form plugin your site uses, to Pipedrive as people, linked to their organization. For each integration you choose whether it also creates a lead in your Leads Inbox, and you can map the message to a note.
 
 = Supported form plugins =
 
@@ -29,9 +29,9 @@ One plugin covers them all: each integration picks a form plugin, then a form, t
 
 = Why this plugin =
 
-* **No duplicate people** — the person is looked up by email first. A known person is reused, and can have their name updated and a missing phone or organization filled in; nothing they already have is replaced.
-* **Organizations, matched by name** — map a company field, and the person is linked to the Pipedrive organization with exactly that name, created when it does not exist yet.
-* **Leads in the Leads Inbox** — every submission can add a lead linked to the person and organization, titled from a form field or from the person's name and the integration's name.
+* **No duplicate people** — the person is looked up by email first. By default, a known person's name is replaced by the submitted name, and a phone or organization is added only when they have none yet. Turn updating off to leave known people as they are.
+* **Organizations, matched by name** — map a company field, and a person without an organization is linked to the Pipedrive organization with exactly that name, created when it does not exist yet.
+* **Optional leads** — with "Create a lead" on (the default), each submission sent to Pipedrive also adds a lead to the Leads Inbox, linked to the person and organization, titled from a form field or from the person's name and the integration's name.
 * **The message as a note** — map your message field, and it is added as a note on the lead (or on the person, when no lead is created).
 * **Name parts** — a full name field, or first and last name fields separately, as your form has them.
 * **Consent checkbox** — map your form's consent box, and only people who tick it are sent.
@@ -42,9 +42,9 @@ One plugin covers them all: each integration picks a form plugin, then a form, t
 = What this free version includes =
 
 * Unlimited integrations, across all eight form plugins
-* Persons with name, email and phone, found by email or created
+* Persons with name, email and phone, found by email or created, with an option to update people who already exist
 * Organizations found by name or created, and linked to the person
-* A lead for every submission, linked to the person and organization
+* An optional lead for each submission, linked to the person and organization
 * A note from any form field
 * A consent checkbox that decides whether anything is sent
 * A delivery log with the full request and response for every send
@@ -99,15 +99,19 @@ No data is sent to WPIntegrations or any other third party. Pipedrive terms of s
 
 = Which fields do I have to map? =
 
-**Email** — Pipedrive's person is found by it. Every other field is optional. Pipedrive needs a name for every person: without a name field, the part of the email before the @ is used. A submission with an empty or invalid email is not sent, and the log says why.
+**Email** — Pipedrive's person is found by it. Every other field is optional. Pipedrive needs a name for every person: a new person submitted without a name gets the part of the email before the @. A submission with an empty or invalid email is not sent, and the log says why.
 
 = What happens when the same person submits twice? =
 
-The person is found by email, so no duplicate is created. With "Update people who already exist in Pipedrive" on (the default), their name is updated, and a phone or organization is added when they have none yet. With it off, the person is left as they are. Either way, a new lead and note are added for the new submission, when the integration creates them.
+The person is found by email, so no duplicate is created. With "Update people who already exist in Pipedrive" on (the default), their name is replaced by the submitted name (and kept when the form sends none), and a phone or organization is added only when they have none yet. With it off, the person is left as they are. Either way, a new lead is added when "Create a lead" is on, and a new note when a note field is mapped.
 
 = How are organizations matched? =
 
 By exact name. When an organization with the submitted name exists, the person and lead are linked to it; otherwise it is created. A known person who already belongs to an organization keeps it, and their lead is linked to that one.
+
+= Is a lead always created? =
+
+No. "Create a lead" is an option on each integration, on by default. With it off, only the person and their organization are saved, and a mapped note is added to the person.
 
 = What is the lead called? =
 
