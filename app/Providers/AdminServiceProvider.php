@@ -8,6 +8,7 @@
 namespace WPIntegrations\PipedriveConnector\Providers;
 
 use WPIntegrations\PipedriveConnector\Core\ServiceProvider;
+use WPIntegrations\PipedriveConnector\Services\ReviewPrompt;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,7 +17,7 @@ final class AdminServiceProvider extends ServiceProvider {
 	const MENU_SLUG = 'wpintegrations-connector-for-pipedrive';
 
 	/** The plugin's page on wpintegrations.net, which also describes the separate Pro plugin. */
-	const PRO_URL = 'https://wpintegrations.net/plugins/';
+	const PRO_URL = 'https://wpintegrations.net/plugins/connect-wordpress-forms-to-pipedrive/';
 
 	/**
 	 * The WPIntegrations mark, 20px cut, from brand/svg/wpi-admin-menu-icon.svg.
@@ -188,11 +189,12 @@ final class AdminServiceProvider extends ServiceProvider {
 
 		return 'window.wpi_pdrvBoot = ' . wp_json_encode(
 			array(
-				'restUrl' => esc_url_raw( rest_url( WPI_PDRV_REST_NS ) ),
-				'nonce'   => wp_create_nonce( 'wp_rest' ),
-				'version' => WPI_PDRV_VERSION,
-				'tab'     => $tab,
-				'tabUrls' => $tab_urls,
+				'restUrl'   => esc_url_raw( rest_url( WPI_PDRV_REST_NS ) ),
+				'nonce'     => wp_create_nonce( 'wp_rest' ),
+				'version'   => WPI_PDRV_VERSION,
+				'tab'       => $tab,
+				'tabUrls'   => $tab_urls,
+				'askReview' => $this->app->make( ReviewPrompt::class )->is_due(),
 			)
 		) . ';';
 	}

@@ -36,6 +36,7 @@ delete_option( 'wpi_pdrv_settings' );
 delete_option( 'wpi_pdrv_version' );
 delete_option( 'wpi_pdrv_migrations' );
 delete_option( 'wpi_pdrv_recent_shapes' );
+delete_option( 'wpi_pdrv_review_dismissed' );
 
 // Transients: each form plugin's scan cache, plus any API cache swept by
 // prefix (keyed by a hash of the API token).

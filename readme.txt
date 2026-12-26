@@ -4,7 +4,7 @@ Tags: pipedrive, crm, contact form 7, wpforms, leads
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,7 +51,7 @@ One plugin covers them all: each integration picks a form plugin, then a form, t
 
 = Pro version =
 
-A separate Pro plugin, sold on [wpintegrations.net](https://wpintegrations.net/plugins/), adds:
+A separate Pro plugin, sold on [wpintegrations.net](https://wpintegrations.net/plugins/connect-wordpress-forms-to-pipedrive/), adds:
 
 * Deals in the pipeline and stage you choose, with a value and currency
 * Your Pipedrive custom fields on persons, organizations, leads and deals
@@ -90,6 +90,8 @@ This plugin connects to the **Pipedrive API** (operated by Pipedrive OÜ, https:
 No data is sent to WPIntegrations or any other third party. Pipedrive terms of service: https://www.pipedrive.com/en/terms-of-service — privacy notice: https://www.pipedrive.com/en/privacy
 
 == Installation ==
+
+Step by step, with the test at the end: [getting started guide](https://wpintegrations.net/docs/wordpress-forms-pipedrive-getting-started/).
 
 1. Install and activate the plugin.
 2. In Pipedrive, open **Personal preferences → API** (from your account menu at the top right) and copy your personal API token. Paste it on the plugin's **Settings** tab, save, and use **Test connection**.
@@ -151,6 +153,10 @@ The **Logs** tab shows every delivery with every request and response.
 6. Settings: your Pipedrive API token, stored encrypted, and how long logs are kept.
 
 == Changelog ==
+
+= 1.0.1 =
+* New: after several deliveries in a row have worked, the plugin's own screen asks once for a review. Close it and it does not come back.
+* Tweak: links go to the plugin's own page and getting started guide.
 
 = 1.0.0 =
 * Initial release: Contact Form 7, Elementor Pro, WPForms, Fluent Forms, Gravity Forms, Forminator, Ninja Forms and Formidable Forms submissions to Pipedrive persons, organizations, leads and notes, with a consent checkbox, a delivery log and encrypted API token storage.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       WPIntegrations Form Connector for Pipedrive
  * Description:       Send Contact Form 7, Elementor Pro, WPForms, Fluent Forms, Gravity Forms, Forminator, Ninja Forms and Formidable Forms submissions to Pipedrive as persons, organizations, leads and notes, with field mapping and delivery logs. Not affiliated with Pipedrive or any form plugin.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            WPIntegrations
@@ -38,7 +38,7 @@ if ( $wpi_pdrv_pro_alive ) {
 	return;
 }
 
-define( 'WPI_PDRV_VERSION', '1.0.0' );
+define( 'WPI_PDRV_VERSION', '1.0.1' );
 define( 'WPI_PDRV_FILE', __FILE__ );
 define( 'WPI_PDRV_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPI_PDRV_URL', plugin_dir_url( __FILE__ ) );
